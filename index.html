@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>আলোর পরীক্ষা</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #222222;
+  --accent: #0066cc;
+  --muted: #666666;
+}
+[data-theme="dark"] {
+  --bg: #1e1e1e;
+  --fg: #f0f0f0;
+  --accent: #3399ff;
+  --muted: #bbbbbb;
+}
+html, body {
+  margin:0;
+  padding:0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+header, footer {
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+nav a {
+  color: #fff;
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+nav a.active {
+  text-decoration: underline;
+}
+main {
+  padding: 1rem;
+}
+section {
+  margin-bottom: 2rem;
+}
+button, input[type="submit"], input[type="checkbox"], select {
+  cursor: pointer;
+}
+button, input[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+button:hover, input[type="submit"]:hover {
+  opacity: 0.9;
+}
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+@media (min-width: 600px) {
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>আলোর পরীক্ষা</h1>
+  <nav aria-label="প্রধান নেভিগেশন">
+    <a href="#home" id="nav-home" class="active">হোম</a>
+    <a href="#settings" id="nav-settings">সেটিংস</a>
+  </nav>
+</header>
+<main role="main" id="app">
+  <!-- Content will be injected by JavaScript -->
+</main>
+<footer>
+  © ২০২৬ আলোর পরীক্ষা
+</footer>
+<script>
+(function(){
+  const routes = {
+    home: renderHome,
+    settings: renderSettings
+  };
+  const app = document.getElementById('app');
+  const navLinks = document.querySelectorAll('nav a');
+  function setActiveLink(hash){
+    navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===hash));
+  }
+  function router(){
+    const hash = location.hash || '#home';
+    setActiveLink(hash);
+    const route = hash.substring(1);
+    const render = routes[route] || routes.home;
+    app.innerHTML = '';
+    render(app);
+  }
+  function renderHome(container){
+    const section = document.createElement('section');
+    section.innerHTML = `
+      <h2>স্বাগতম</h2>
+      <p>আলোর পরীক্ষার হোমপেজে আপনাকে স্বাগতম। এখানে আপনি ALO-র কার্যক্ষমতা পরীক্ষা করতে পারবেন।</p>
+      <button id="test-btn">পারফরম্যান্স টেস্ট শুরু করুন</button>
+      <br><br>
+      <label for="theme-toggle">ডার্ক মোড:</label>
+      <input type="checkbox" id="theme-toggle" aria-label="ডার্ক মোড টগল">
+    `;
+    container.appendChild(section);
+    document.getElementById('test-btn').addEventListener('click', ()=>{
+      alert('পারফরম্যান্স টেস্ট শুরু হচ্ছে...');
+    });
+    document.getElementById('theme-toggle').addEventListener('change', e=>{
+      document.documentElement.setAttribute('data-theme', e.target.checked?'dark':'');
+    });
+  }
+  function renderSettings(container){
+    const section = document.createElement('section');
+    section.innerHTML = `
+      <h2>সেটিংস</h2>
+      <form id="settings-form" aria-label="সেটিংস ফর্ম">
+        <label for="update-frequency">আপডেট ফ্রিকোয়েন্সি:</label>
+        <select id="update-frequency" name="update-frequency">
+          <option value="daily">দৈনিক</option>
+          <option value="weekly">সাপ্তাহিক</option>
+          <option value="monthly">মাসিক</option>
+        </select>
+        <label>
+          <input type="checkbox" id="enable-notifications" name="enable-notifications">
+          নোটিফিকেশন সক্রিয় করুন
+        </label>
+        <input type="submit" value="সেটিংস সংরক্ষণ করুন">
+      </form>
+      <button id="perf-test-btn">পারফরম্যান্স টেস্ট চালান</button>
+    `;
+    container.appendChild(section);
+    document.getElementById('settings-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      alert('সেটিংস সংরক্ষিত হয়েছে।');
+    });
+    document.getElementById('perf-test-btn').addEventListener('click', ()=>{
+      alert('পারফরম্যান্স টেস্ট চালানো হচ্ছে...');
+    });
+  }
+  window.addEventListener('hashchange', router);
+  router();
+})();
+</script>
+</body>
+</html>
